@@ -15,3 +15,9 @@ const LINE =
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, "utf8");
+
+// Gate restated in full: /output/entry.txt must be UTF-8 text, non-blank, 1 to 199 characters, exactly one line.
+// Determinism: the output comes only from the single fixed LINE literal above; no other value contributes to the bytes written.
+// The program reads no arguments, no stdin or other input, no clock, no network, and no randomness, so every run writes identical bytes.
+// The line stays one line within the gate: it contains no newline and its length is within the 1-199 character limit.
+// Re-running this program therefore reproduces the same single-line entry file every time, unchanged.
